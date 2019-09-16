@@ -4,7 +4,7 @@ We are using the Artix-7 FTG256-XC7A100T model. It is more powerful, but also re
 
 [FPGA PCB User guide](https://www.xilinx.com/support/documentation/user_guides/ug483_7Series_PCB.pdf)
 
-[PCB lecture slides](https://ntnu.blackboard.com/bbcswebdav/pid-773577-dt-content-rid-22206504_1/courses/194_TDT4295_1_2019_H_1/pcbdesign.pdf)
+[PCB lecture slides](https://ntnu.blackboard.com/bbcswebdav/pid-773577-dt-content-rid-22206504_1/courses/194_TDT4295_1_2019_H_1/pcbdesign.pdf) (the last slide shows the whole FPGA)
 
 # Power
 The FPGA requires 1.0V, 1.8V and 3.3V, and those has to be turned on in the right order (TODO: which order)
