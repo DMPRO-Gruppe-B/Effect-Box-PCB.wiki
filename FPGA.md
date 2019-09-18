@@ -31,4 +31,6 @@ Each power input (Vccint, Vccbram, Vccaux and Vcco) require different sets of de
 
 Note: The Vcco banks (not bank 0) can take either 47 μF or 100 μF. It's not clear how they differ.
 
-(TODO: What does bank 0 mean? How many banks do we use?)
+(TODO: How many banks do we use?)
+
+The limitations on the capacitors are listed on page 19 of the user guide.
