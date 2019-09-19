@@ -55,13 +55,24 @@ Note: The Vcco banks (not bank 0) can take either 47 μF or 100 μF. It's not cl
 The limitations on the capacitors are listed on page 19 of the user guide.
 
 # I/O
-## Banks
 The FPGA has banks with 50 I/O pins each (except bank 0, the configuration bank). These banks are powered individually, so we only activate the ones we need. It's recommended in the datasheet that we connect the pins we don't use either to Vcc, GND or a floating plane. The pins we use need pull-up/down resistors, depending on how they are used (TODO: Can this be handled in the chip at either end? How big should the resistor be?).
 
 The FPGA has HP (high performance) and HR (high range) I/O banks. The HP banks are designed for high speed communication, and can only take up to 1.8V. The HR banks are slower, but can go up to 3.3V. We should probably only use HR banks.
 
+## Types of I/O pins
+Most I/O pins can have multiple available functions, which is reflected in the pin name. For example, name ´IO_L13P_T2_MRCC_14` means:
+* `IO`: It can be used as a I/O pin
+* `L`: It's a part of a pair
+* `13`: It's pin number 13 in this bank
+* `P`: It's the `P` part of the pair (the other option is `N`)
+* `T2`: It belongs to the memory byte group 2
+* `MRCC`: It can be used as a clock
+* `14`: It's part of bank 14
+
 ## Reference voltage
-The FPGA requires a reference voltage (Vref) to determine whether a input signal is high or low. This can be provided to each bank separately, or we can tell the FPGA to use an internal reference. (TODO: Does this matter for our use?)
+The FPGA requires a reference voltage (Vref) to determine whether a input signal is high or low. This can be provided to each bank separately, or we can tell the FPGA to use an internal reference. When using the internal reference the Vref pins can be used as normal I/O pins.
+
+(TODO: Does this matter for our use?)
 
 # Configuration
 [Reference](https://www.xilinx.com/support/documentation/data_sheets/ds180_7Series_Overview.pdf#G1325485)
