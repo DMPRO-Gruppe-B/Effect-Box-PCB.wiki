@@ -2,7 +2,7 @@ The FPGA is a very complicated component, which requires a lot of extra componen
 
 We are using the Artix-7 FTG256-XC7A100T model. It is more powerful, but also requires more supporting circuitry.
 
-References:
+### References:
 * [Artix-7 datasheet](https://www.xilinx.com/support/documentation/data_sheets/ds181_Artix_7_Data_Sheet.pdf)
 
 * [FPGA PCB User guide](https://www.xilinx.com/support/documentation/user_guides/ug483_7Series_PCB.pdf)
@@ -11,10 +11,10 @@ References:
 
 * [PCB lecture slides](https://ntnu.blackboard.com/bbcswebdav/pid-773577-dt-content-rid-22206504_1/courses/194_TDT4295_1_2019_H_1/pcbdesign.pdf) (the last slide shows the whole FPGA)
 
-Table of content:
+### Table of contents:
 * [Power](#power)
     * [Decoupling capacitors](#decoupling-capacitors)
-* [I/O](#i/o)
+* [I/O](#io)
     * [Banks](#banks)
     * [Reference voltage](#reference-voltage)
 * [Configuration](#configuration)
