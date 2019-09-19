@@ -2,12 +2,33 @@ The FPGA is a very complicated component, which requires a lot of extra componen
 
 We are using the Artix-7 FTG256-XC7A100T model. It is more powerful, but also requires more supporting circuitry.
 
-[FPGA PCB User guide](https://www.xilinx.com/support/documentation/user_guides/ug483_7Series_PCB.pdf)
+References:
+* [Artix-7 datasheet](https://www.xilinx.com/support/documentation/data_sheets/ds181_Artix_7_Data_Sheet.pdf)
 
-[PCB lecture slides](https://ntnu.blackboard.com/bbcswebdav/pid-773577-dt-content-rid-22206504_1/courses/194_TDT4295_1_2019_H_1/pcbdesign.pdf) (the last slide shows the whole FPGA)
+* [FPGA PCB User guide](https://www.xilinx.com/support/documentation/user_guides/ug483_7Series_PCB.pdf)
+
+* [Packaging information](https://www.xilinx.com/support/documentation/user_guides/ug475_7Series_Pkg_Pinout.pdf) (including [pin definitions](https://www.xilinx.com/support/documentation/user_guides/ug475_7Series_Pkg_Pinout.pdf#G3.285780))
+
+* [PCB lecture slides](https://ntnu.blackboard.com/bbcswebdav/pid-773577-dt-content-rid-22206504_1/courses/194_TDT4295_1_2019_H_1/pcbdesign.pdf) (the last slide shows the whole FPGA)
+
+Table of content:
+* [Power](#power)
+    * [Decoupling capacitors](#decoupling-capacitors)
+* [I/O](#i/o)
+    * [Banks](#banks)
+    * [Reference voltage](#reference-voltage)
+* [Configuration](#configuration)
+* [XADC](#xadc)
 
 # Power
 The FPGA requires 1.0V, 1.8V and 3.3V, and those has to be turned on in the right order (TODO: which order)
+
+The FPGA has several different power inputs.
+* Vccint: Internal supply voltage, -0.5V - 1.1V
+* Vccaux: Auxiliary supply voltage, -0.5V - 2.0V
+* Vccbram: Block RAM supply voltage, -0.5V - 1.1V
+* Vcco: Output driver for I/0 banks, -0.5V - 3.6V
+* Vref: Input reference voltage, -0.5V - 2.0V
 
 ## Decoupling capacitors
 Each power input (Vccint, Vccbram, Vccaux and Vcco) require different sets of decoupling capacitors. The exact requirement, as given in [Table 2-2 on page 15 of the user guide](https://www.xilinx.com/support/documentation/user_guides/ug483_7Series_PCB.pdf#G5.444827), is:
@@ -31,6 +52,21 @@ Each power input (Vccint, Vccbram, Vccaux and Vcco) require different sets of de
 
 Note: The Vcco banks (not bank 0) can take either 47 μF or 100 μF. It's not clear how they differ.
 
-(TODO: How many banks do we use?)
-
 The limitations on the capacitors are listed on page 19 of the user guide.
+
+# I/O
+## Banks
+The FPGA has banks with 50 I/O pins each (except bank 0, the configuration bank). These banks are powered individually, so we only activate the ones we need. It's recommended in the datasheet that we connect the pins we don't use either to Vcc, GND or a floating plane. The pins we use need pull-up/down resistors, depending on how they are used (TODO: Can this be handled in the chip at either end? How big should the resistor be?).
+
+The FPGA has HP (high performance) and HR (high range) I/O banks. The HP banks are designed for high speed communication, and can only take up to 1.8V. The HR banks are slower, but can go up to 3.3V. We should probably only use HR banks.
+
+## Reference voltage
+The FPGA requires a reference voltage (Vref) to determine whether a input signal is high or low. This can be provided to each bank separately, or we can tell the FPGA to use an internal reference. (TODO: Does this matter for our use?)
+
+# Configuration
+[Reference](https://www.xilinx.com/support/documentation/data_sheets/ds180_7Series_Overview.pdf#G1325485)
+
+The FPGA can hold a configuration of up to 450 Mb (it's unclear how much our FPGA has, but it's not more than this). The on-board storage is volatile, so it has to be flashed again on every boot. The FPGA can connected directly to a SPI (x1, x2 or x4) Flash, and load the configuration from that. The bus width is detected automatically.
+
+# XADC
+The FPGA has an internal ADC. This is probably not convenient to use, or not optimized for music. The XADC uses the VCCADC, GNDADC, VP_0 and VN_0. However, it's unclear whether these should be floating, tied to ground, or something else if the XADC is not used.
