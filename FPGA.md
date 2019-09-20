@@ -59,6 +59,8 @@ The FPGA has banks with 50 I/O pins each (except bank 0, the configuration bank)
 
 The FPGA has HP (high performance) and HR (high range) I/O banks. The HP banks are designed for high speed communication, and can only take up to 1.8V. The HR banks are slower, but can go up to 3.3V. We should probably only use HR banks.
 
+Banks 14 and 15, which are the only full banks we have available, are HR.
+
 ## Types of I/O pins
 Most I/O pins can have multiple available functions, which is reflected in the pin name. For example, name ´IO_L13P_T2_MRCC_14` means:
 * `IO`: It can be used as a I/O pin
@@ -68,6 +70,8 @@ Most I/O pins can have multiple available functions, which is reflected in the p
 * `T2`: It belongs to the memory byte group 2
 * `MRCC`: It can be used as a clock
 * `14`: It's part of bank 14
+
+For a full explanation of the naming scheme and available functions, see the [pin definition](https://www.xilinx.com/support/documentation/user_guides/ug475_7Series_Pkg_Pinout.pdf#G3.285780)
 
 ## Reference voltage
 The FPGA requires a reference voltage (Vref) to determine whether a input signal is high or low. This can be provided to each bank separately, or we can tell the FPGA to use an internal reference. When using the internal reference the Vref pins can be used as normal I/O pins.
